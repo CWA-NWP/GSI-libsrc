@@ -9,13 +9,16 @@ if(BUILD_NCDIAG)
   # 32-bit reals, for now
   add_definitions(-D_REAL4_)
 # add_definitions(-D_REAL8_)
-  FILE(GLOB ALLNCDIAG_SRC ${CMAKE_CURRENT_SOURCE_DIR}/*90 )
   FILE(GLOB NCDIAG_SRC ${CMAKE_CURRENT_SOURCE_DIR}/*90 )
-  LIST(REMOVE_ITEM NCDIAG_SRC ${CMAKE_CURRENT_SOURCE_DIR}/kinds.F90 ) 
-  set(KINDS_SRC ${CMAKE_CURRENT_SOURCE_DIR}/kinds.F90 ) 
-# set_source_files_properties( ${NCDIAG_SRC} PROPERTIES CMAKE_Fortran_MODULE_DIRECTORY ${PROJECT_BINARY_DIR}/include )
-# set_source_files_properties( ${KIND_SRC} PROPERTIES CMAKE_Fortran_MODULE_DIRECTORY ${PROJECT_BINARY_DIR}/libsrc/include )
-  add_library(ncdiag STATIC ${ALLNCDIAG_SRC})
-
+  LIST(REMOVE_ITEM NCDIAG_SRC ${CMAKE_CURRENT_SOURCE_DIR}/test_nc_unlimdims.F90 ) 
+  LIST(REMOVE_ITEM NCDIAG_SRC ${CMAKE_CURRENT_SOURCE_DIR}/nc_diag_cat.F90 ) 
+  add_library(ncdiag STATIC ${NCDIAG_SRC})
+  add_executable(test_nc_unlimdims.x ${CMAKE_CURRENT_SOURCE_DIR}/test_nc_unlimdims.F90 )
+  add_executable(nc_diag_cat.x ${CMAKE_CURRENT_SOURCE_DIR}/nc_diag_cat.F90 )
+  target_link_libraries(nc_diag_cat.x ncdiag ${NETCDF_LIBRARIES} )  
+  target_link_libraries(test_nc_unlimdims.x ncdiag ${NETCDF_LIBRARIES} )  
+  set_target_properties(test_nc_unlimdims.x PROPERTIES Fortran_MODULE_DIRECTORY ${NCDIAG_INCS} )
+  set_target_properties(nc_diag_cat.x PROPERTIES Fortran_MODULE_DIRECTORY ${NCDIAG_INCS} )
+ 
 endif(BUILD_NCDIAG)
 
