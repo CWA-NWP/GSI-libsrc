@@ -7,9 +7,10 @@ module ncdc_data_MPI
         var_types, var_counters, var_hasunlim, &
         dim_sizes, dim_names, dim_output_ids, dim_arr_total, &
         dim_counters, dim_unlim_sizes, &
-        data_blobs, &
 #ifdef USE_MPI
-        cur_proc, num_procs, ierr
+        data_blobs, cur_proc, num_procs, ierr
+#else
+        data_blobs
 #endif
     use ncdc_dims, only: nc_diag_cat_lookup_dim
     use ncdc_vars, only: nc_diag_cat_lookup_var
