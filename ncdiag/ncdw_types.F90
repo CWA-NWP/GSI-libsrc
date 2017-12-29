@@ -18,7 +18,7 @@ module ncdw_types
     integer(i_short), parameter             :: NLAYER_DEFAULT_ENT = 1024
     
     ! NetCDF zlib (/gzip) compression level
-    integer(i_byte), parameter              :: NLAYER_COMPRESSION = 9
+    integer(i_byte), parameter              :: NLAYER_COMPRESSION = 5
     
     ! NetCDF chunking size
     integer(i_long), parameter              :: NLAYER_CHUNKING = 16384
