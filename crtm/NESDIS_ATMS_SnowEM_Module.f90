@@ -537,10 +537,10 @@ CONTAINS
      em = SNOW_EMISS_ATMS_LIB
      freq = FREQUENCY_ATMS
 
-     deg2rad = pi/180.0_fp
-     sinthetas = sin(theta*deg2rad)* earthrad/(earthrad + satheight)
-     sinthetas = sinthetas*sinthetas
-     costhetas = 1.0_fp - sinthetas
+!    deg2rad = pi/180.0_fp
+!    sinthetas = sin(theta*deg2rad)* earthrad/(earthrad + satheight)
+!    sinthetas = sinthetas*sinthetas
+!    costhetas = 1.0_fp - sinthetas
 
      minlc =minloc(ABS(freq-frequency)); freq_idx=minlc(1)
 
