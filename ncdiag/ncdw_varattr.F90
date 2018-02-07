@@ -1,5 +1,5 @@
 module ncdw_varattr
-    use kinds, only: i_byte, i_short, i_long, i_llong, r_single, &
+    use ncd_kinds, only: i_byte, i_short, i_long, i_llong, r_single, &
         r_double
     use ncdw_state, only: init_done, append_only, ncid, &
         diag_varattr_store
@@ -121,7 +121,7 @@ module ncdw_varattr
 #ifdef _DEBUG_MEM_
                 print *, "adding var!"
 #endif
-                call nc_diag_varattr_expand(1)
+                call nc_diag_varattr_expand(1_i_llong)
                 diag_varattr_store%total = diag_varattr_store%total + 1
                 diag_varattr_store%names(diag_varattr_store%total) = var_name
                 diag_varattr_store%types(diag_varattr_store%total) = var_type

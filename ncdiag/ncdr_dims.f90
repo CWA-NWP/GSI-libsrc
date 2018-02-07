@@ -1,5 +1,5 @@
 module ncdr_dims
-    use kinds, only: i_long
+    use ncd_kinds, only: i_long
     use ncdr_state, only: ncdr_files, current_ncdr_id
     use ncdr_climsg, only: ncdr_error
     use ncdr_check, only: ncdr_nc_check, ncdr_check_ncdr_id, &
@@ -35,10 +35,13 @@ module ncdr_dims
     end interface nc_diag_read_check_dim_unlim
     
     interface nc_diag_read_get_dim_names
-        module procedure nc_diag_read_id_get_dim_names, &
-            nc_diag_read_noid_get_dim_names
+        module procedure nc_diag_read_id_get_dim_names
     end interface nc_diag_read_get_dim_names
     
+    interface nc_diag_read_noid_get_dim_names
+        module procedure nc_diag_read_noid_get_dim_names
+    end interface nc_diag_read_noid_get_dim_names
+
     contains
         subroutine nc_diag_read_parse_file_dims(file_ncid, file_index, num_dims)
             integer(i_long), intent(in)                :: file_ncid

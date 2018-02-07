@@ -1,5 +1,5 @@
 module ncdc_data
-    use kinds, only: i_byte, i_short, i_long, r_single, r_double
+    use ncd_kinds, only: i_byte, i_short, i_long, r_single, r_double
     
     use ncdc_state, only: prgm_name, cli_arg_count, input_count, &
         input_file, output_file,  ncid_input, &
@@ -306,7 +306,7 @@ module ncdc_data
                                     data_blobs(cur_out_var_ind)%string_2d_buffer &
                                         (1 : cur_dim_sizes(1), 1 : cur_dim_sizes(2), &
                                             data_blobs(cur_out_var_ind)%cur_pos : &
-                                            data_blobs(cur_out_var_ind)%cur_pos + cur_dim_sizes(3) - 1) & &
+                                            data_blobs(cur_out_var_ind)%cur_pos + cur_dim_sizes(3) - 1) &
                                         = string_2d_buffer(:,:,:)
                                     deallocate(string_2d_buffer)
                                 else

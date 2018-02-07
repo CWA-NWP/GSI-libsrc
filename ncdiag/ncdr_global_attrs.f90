@@ -1,5 +1,5 @@
 module ncdr_global_attrs
-    use kinds, only: i_long
+    use ncd_kinds, only: i_long
     use ncdr_state, only: ncdr_files, current_ncdr_id
     use ncdr_climsg, only: ncdr_error
     use ncdr_check, only: ncdr_nc_check, ncdr_check_ncdr_id, &
@@ -31,10 +31,13 @@ module ncdr_global_attrs
     end interface nc_diag_read_get_global_attr_len
     
     interface nc_diag_read_get_global_attr_names
-        module procedure nc_diag_read_id_get_global_attr_names, &
-            nc_diag_read_noid_get_global_attr_names
+        module procedure nc_diag_read_id_get_global_attr_names
     end interface nc_diag_read_get_global_attr_names
     
+    interface nc_diag_read_noid_get_global_attr_names
+        module procedure nc_diag_read_noid_get_global_attr_names
+    end interface nc_diag_read_noid_get_global_attr_names
+
     contains
         function nc_diag_read_id_check_global_attr(file_ncdr_id, attr_name) result(attr_exists)
             integer(i_long), intent(in)    :: file_ncdr_id

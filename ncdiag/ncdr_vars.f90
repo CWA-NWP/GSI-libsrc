@@ -1,5 +1,5 @@
 module ncdr_vars
-    use kinds, only: i_long
+    use ncd_kinds, only: i_long
     use ncdr_state, only: ncdr_files, current_ncdr_id
     use ncdr_climsg, only: ncdr_error
     use ncdr_check, only: ncdr_nc_check, ncdr_check_ncdr_id, &
@@ -40,10 +40,13 @@ module ncdr_vars
     end interface nc_diag_read_get_var_dims
     
     interface nc_diag_read_get_var_names
-        module procedure nc_diag_read_id_get_var_names, &
-            nc_diag_read_noid_get_var_names
+        module procedure nc_diag_read_id_get_var_names
     end interface nc_diag_read_get_var_names
     
+    interface nc_diag_read_noid_get_var_names
+        module procedure nc_diag_read_noid_get_var_names
+    end interface nc_diag_read_noid_get_var_names
+
     contains
         subroutine nc_diag_read_parse_file_vars(file_ncid, file_index, num_vars)
             integer(i_long), intent(in)                :: file_ncid
