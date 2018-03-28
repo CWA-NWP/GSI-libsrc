@@ -27,7 +27,8 @@ module ncdf_string_m
 
     private
 
-    public :: ncdf_string, ncdf_string_create, ncdf_string_destroy, ncdf_ncdf_string_length, ncdf_string_append, ncdf_ncdf_string_clear 
+    public :: ncdf_string, ncdf_string_create, ncdf_string_destroy, ncdf_ncdf_string_length, ncdf_string_append,&
+              ncdf_ncdf_string_clear 
     public :: ncdf_string_equals, ncdf_string_copy
 
     integer, parameter :: BLOCK_SIZE = 32

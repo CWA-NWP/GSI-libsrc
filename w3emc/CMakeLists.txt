@@ -8,7 +8,7 @@ if(BUILD_W3EMC)
   add_library( ${w3emc} STATIC ${W3EMC_SRC} ${W3EMC_F77_SRC} )
   set_target_properties( ${w3emc} PROPERTIES Fortran_MODULE_DIRECTORY ${CMAKE_INCLUDE_OUTPUT_DIRECTORY} )
   if(BUILD_SIGIO) 
-    add_dependencies(${w3emc} ${sigio} )
+    add_dependencies(${w3emc} ${SIGIO_LIBRARY} )
   endif()
 
 endif()
