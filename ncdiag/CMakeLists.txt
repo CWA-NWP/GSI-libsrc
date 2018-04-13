@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 2.8)
 if(BUILD_NCDIAG)
-  set(CMAKE_Fortran_MODULE_DIRECTORY ${NCDIAG_INCS})
+# set(CMAKE_Fortran_MODULE_DIRECTORY ${NCDIAG_INCS})
 
   # NetCDF-4 library
 # include(./cmake/FindBaselibs.cmake)
