@@ -4,10 +4,10 @@
 SUBROUTINE ext_int_get_dom_ti_real ( DataHandle,Element,   Data, Count, Outcount, Status )
   INTEGER ,       INTENT(IN)  :: DataHandle
   CHARACTER*(*) :: Element
-  REAL ,          INTENT(OUT) :: Data(*)
-  INTEGER ,       INTENT(IN)  :: Count
-  INTEGER ,       INTENT(OUT) :: Outcount
-  INTEGER ,       INTENT(OUT) :: Status
+  REAL ,          INTENT(INOUT) :: Data(*)
+  INTEGER ,       INTENT(IN)    :: Count
+  INTEGER ,       INTENT(INOUT) :: Outcount
+  INTEGER ,       INTENT(INOUT) :: Status
 
   write(6,*) 'Calling dummy 1'
 RETURN
