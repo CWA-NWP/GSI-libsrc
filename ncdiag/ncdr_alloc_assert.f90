@@ -10,8 +10,7 @@ module ncdr_alloc_assert
     use ncdr_check, only: ncdr_nc_check, ncdr_check_ncdr_id, &
         ncdr_check_current_ncdr_id
     use netcdf, only: nf90_inquire_attribute, NF90_GLOBAL, NF90_BYTE, &
-        NF90_SHORT, NF90_INT, NF90_FLOAT, NF90_DOUBLE, NF90_CHAR, &
-        NF90_STRING
+        NF90_SHORT, NF90_INT, NF90_FLOAT, NF90_DOUBLE, NF90_CHAR
     
     implicit none
     
@@ -187,7 +186,7 @@ module ncdr_alloc_assert
                 type_str = "NF90_DOUBLE"
             else if (var_type == NF90_CHAR) then
                 type_str = "NF90_CHAR"
-            else if (var_type == NF90_STRING) then
+            else if (var_type == 12) then
                 type_str = "NF90_STRING (not supported)"
             else
                 type_str = "(unknown type)"
