@@ -1,0 +1,11 @@
+FC      = /opt/FJSVxtclanga/tcsds-1.2.33/bin/frtpx
+FFLAGS  = -Kfast -Kthreadsafe -Nlst=i -Nlst=t -Ncompdisp -Koptmsg=1 -KPIC -Cpp
+
+CC      = /opt/FJSVxtclanga/tcsds-1.2.33/bin/fccpx
+CFLAGS  = -Kfast -DLINUX -Dfunder -DFortranByte=char -DFortranInt=int -DFortranLlong='long long' -KPIC
+
+AR      = ar cr
+RM      = rm -f
+
+#NETCDF_INC =
+#NETCDF_LIB =
